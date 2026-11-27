@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKYHOOK — Aurora Fjord Run</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene"></canvas>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div id="hud-top-left" class="panel">
+      <div class="hud-label">SKYHOOK CONTRACT</div>
+      <div id="contract-name">RING RUN</div>
+      <div id="objective">Fly through the glowing rings</div>
+      <div id="target-dist">TARGET 0 m</div>
+      <div id="score-line">SCORE <span id="score">0</span> &nbsp; COMBO <span id="combo">x1</span></div>
+    </div>
+
+    <div id="hud-top-center" class="panel">
+      <canvas id="compass" width="360" height="46"></canvas>
+      <div id="heading-readout">HDG 000&deg;</div>
+    </div>
+
+    <div id="hud-top-right" class="panel">
+      <div class="gauge-row"><span class="hud-label">FUEL</span>
+        <div class="bar"><div id="fuel-fill" class="fill fuel"></div></div>
+        <span id="fuel-num">100%</span></div>
+      <div class="gauge-row"><span class="hud-label">HULL</span>
+        <div class="bar"><div id="hull-fill" class="fill hull"></div></div>
+        <span id="hull-num">100%</span></div>
+      <div class="gauge-row"><span class="hud-label">WIND</span>
+        <span id="wind-arrow">&#10132;</span>
+        <span id="wind-num">0 kt</span>
+        <span id="wind-word">CALM</span></div>
+    </div>
+
+    <div id="hud-bottom-left" class="panel">
+      <div class="big-read"><span id="alt">0</span><span class="unit"> m ALT</span></div>
+      <div class="big-read"><span id="spd">0</span><span class="unit"> kt SPD</span></div>
+      <div class="small-read">VSI <span id="vsi">0</span> m/s &nbsp; THR <span id="thr">0%</span></div>
+    </div>
+
+    <div id="hud-bottom-center" class="panel">
+      <div id="throttle-track"><div id="throttle-fill"></div><div id="throttle-mark"></div></div>
+      <div id="throttle-label">THROTTLE &nbsp; W / S &nbsp;&middot;&nbsp; PITCH &#8593;&#8595; &nbsp;&middot;&nbsp; BANK &#8592;&#8594;</div>
+    </div>
+
+    <div id="hud-bottom-right" class="panel">
+      <div id="cargo-line">CARGO: <span id="cargo">NONE</span></div>
+      <div id="flaps-line">FLAPS: <span id="flaps">UP</span> &nbsp;[F]</div>
+      <div id="gear-line">GEAR: <span id="gear">DOWN</span> &nbsp;[G]</div>
+    </div>
+
+    <div id="banner"></div>
+    <div id="toast"></div>
+    <div id="warn"></div>
+  </div>
+
+  <!-- ============ TITLE ============ -->
+  <div id="title-screen" class="overlay">
+    <div class="title-card">
+      <div class="title-kicker">MAKE.FUN &middot; BEST FLIGHT GAME</div>
+      <h1>SKYHOOK</h1>
+      <h2>AURORA FJORD RUN</h2>
+      <p class="title-story">Dawn over the fjord. The aurora is still burning, the lighthouse is
+        still sweeping, and the island clinic is waiting on your cargo. Fly the
+        rings, drop the crate, bring her home on the lit runway &mdash; before the
+        fuel gauge does.</p>
+      <div class="title-missions">
+        <div><b>1 &middot; RING RUN</b><span>Thread 5 aurora rings down the fjord</span></div>
+        <div><b>2 &middot; SUPPLY DROP</b><span>Low and slow over the clinic pad &mdash; SPACE to drop</span></div>
+        <div><b>3 &middot; RESCUE LANDING</b><span>Grease it onto the lit runway at Skjerv&oslash;y</span></div>
+      </div>
+      <p class="title-controls">W/S throttle &nbsp;&middot;&nbsp; Arrow keys pitch &amp; bank &nbsp;&middot;&nbsp; F flaps &nbsp;&middot;&nbsp; G gear
+        &nbsp;&middot;&nbsp; SPACE drop cargo &nbsp;&middot;&nbsp; P pause &nbsp;&middot;&nbsp; R restart &nbsp;&middot;&nbsp; M mute</p>
+      <button id="start-btn">TAKE OFF &mdash; CLICK OR PRESS ENTER</button>
+      <p class="title-note">Fuel burns with throttle. Hard landings bend the hull.
+        Land on the runway to refuel and repair.</p>
+    </div>
+  </div>
+
+  <!-- ============ PAUSE / END ============ -->
+  <div id="pause-screen" class="overlay hidden">
+    <div class="title-card">
+      <h2>PAUSED</h2>
+      <p class="title-story">The fjord waits. Press P to keep flying.</p>
+      <button id="resume-btn">RESUME</button>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="title-card">
+      <h2 id="end-title">CRASHED</h2>
+      <p class="title-story" id="end-text"></p>
+      <div class="end-stats">
+        <div>SCORE <b id="end-score">0</b></div>
+        <div>RINGS <b id="end-rings">0</b></div>
+        <div>DELIVERIES <b id="end-drops">0</b></div>
+        <div>LANDINGS <b id="end-landings">0</b></div>
+      </div>
+      <button id="again-btn">FLY AGAIN &mdash; R</button>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="src/config.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/world.js"></script>
+<script src="src/aircraft.js"></script>
+<script src="src/missions.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
